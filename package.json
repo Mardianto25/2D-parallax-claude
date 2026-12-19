@@ -1,10 +1,11 @@
 {
   "name": "papercut-reels",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render Main out/video.mp4 --codec=h264 --concurrency=2",
+    "typecheck": "tsc --noEmit",
     "images": "node scripts/generate-images.mjs",
     "placeholders": "python3 scripts/make_placeholders.py"
   },
