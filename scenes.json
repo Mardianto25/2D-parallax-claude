@@ -1,0 +1,36 @@
+{
+  "fps": 24,
+  "fadeSeconds": 0.6,
+  "music": "",
+  "style": "layered torn paper collage illustration, visible paper fibers and ripped edges, vibrant saturated colors, soft shadows between layers, vertical 9:16",
+  "scenes": [
+    {
+      "image": "images/scene1.jpg",
+      "seconds": 6,
+      "caption": "1 Codex Skill",
+      "prompt": "Indonesian rice terraces at sunset, blue volcano, woman in yellow kebaya with blue shawl seen from behind, reflective water",
+      "narration": "Skill pertama: kenali Codex, asisten yang membantu menulis kode lebih cepat.",
+      "voice": ""
+    },
+    {
+      "image": "images/scene2.jpg",
+      "seconds": 6,
+      "caption": "2 Prompt Rapi",
+      "prompt": "village huts among palm trees, purple and pink sky, green paddy fields in layers",
+      "narration": "Skill kedua: tulis prompt yang rapi, jelas, dan langsung ke tujuan.",
+      "voice": ""
+    },
+    {
+      "image": "images/scene3.jpg",
+      "seconds": 6,
+      "caption": "3 Render Otomatis",
+      "prompt": "river at golden hour, mountains in the distance, orange and magenta clouds, lush foreground leaves",
+      "narration": "Skill ketiga: serahkan proses render ke otomatis, tinggal tunggu hasilnya.",
+      "voice": ""
+    }
+  ],
+  "tts": {
+    "voice": "id-ID-GadisNeural",
+    "rate": "+0%"
+  }
+}

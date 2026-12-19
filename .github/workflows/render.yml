@@ -1,0 +1,55 @@
+name: Render Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      generate_images:
+        description: "Generate gambar dengan Flux.1 (butuh secret FAL_KEY)"
+        type: boolean
+        default: false
+
+jobs:
+  render:
+    runs-on: ubuntu-22.04   # CPU only
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependency sistem untuk Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev \
+            libasound2 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 \
+            libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 ffmpeg
+
+      - name: Install npm packages
+        run: npm install
+
+      - name: Generate gambar (Flux.1 via fal.ai)
+        if: ${{ inputs.generate_images }}
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        run: node scripts/generate-images.mjs
+
+      - name: Generate narasi (TTS)
+        run: |
+          pip install edge-tts
+          python3 scripts/generate_tts.py
+
+      - name: Siapkan browser Remotion
+        run: npx remotion browser ensure
+
+      - name: Render
+        run: npm run render
+
+      - name: Upload hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out/video.mp4
+          retention-days: 14
