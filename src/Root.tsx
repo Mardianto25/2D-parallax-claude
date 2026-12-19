@@ -4,8 +4,8 @@ import {Video} from './Video';
 import data from '../scenes.json';
 
 const total = data.scenes.reduce(
-  (sum, s) => sum + Math.round(s.seconds * data.fps),
-  0
+  (sum, scene) => sum + Math.round(scene.seconds * data.fps),
+  0,
 );
 
 export const Root: React.FC = () => (
@@ -14,7 +14,7 @@ export const Root: React.FC = () => (
     component={Video}
     durationInFrames={total}
     fps={data.fps}
-    width={720}
-    height={1280}
+    width={1080}
+    height={1920}
   />
 );

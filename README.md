@@ -1,34 +1,48 @@
-# papercut-reels
+# Paper Cutout Reels
 
-Video vertikal 9:16 (720x1280, 24 fps) bergaya kolase kertas, dibuat dengan Remotion
-dan dirender di GitHub Actions (CPU).
+Project video vertikal bergaya paper-cutout menggunakan Remotion. Rendering dilakukan di GitHub Actions menggunakan CPU.
 
-## Cara pakai
-1. Buat repo GitHub baru, upload isi folder ini, push ke branch default.
-2. Buka tab **Actions** → **Render Video** → **Run workflow**.
-3. Setelah selesai, unduh `video` dari bagian **Artifacts**.
+## Membuat video melalui GitHub Actions
 
-## Ganti isi video
-- Edit `scenes.json`: gambar, durasi (detik), teks label, dan prompt.
-- Taruh gambar sendiri di `public/images/` (rasio 9:16, mis. 1080x1920).
-- Musik opsional: taruh mp3 di `public/audio/` lalu isi `"music": "audio/nama.mp3"`.
+1. Buka tab **Actions**.
+2. Pilih workflow **Create Paper Cutout Video**.
+3. Klik **Run workflow**.
+4. Biarkan **Generate ulang gambar** tidak dicentang untuk memakai gambar yang sudah ada di repository.
+5. Centang opsi tersebut jika ingin membuat ulang gambar menggunakan fal.ai.
+6. Tunggu job selesai, lalu unduh **paper-cutout-video** dari bagian Artifacts.
 
-## Gambar dengan Flux.1
-Flux tidak bisa jalan di CPU runner, jadi dipanggil lewat API fal.ai.
-1. Daftar di fal.ai, buat API key.
-2. Repo → Settings → Secrets and variables → Actions → tambah secret `FAL_KEY`.
-3. Jalankan workflow dengan opsi **generate_images** dicentang.
-Gambar placeholder di `public/images/` akan ditimpa.
+### Secret opsional
 
-## Lokal (Termux/PC)
-    npm install
-    npm run studio     # preview
-    npm run render     # hasil di out/video.mp4
+Jika ingin generate gambar dengan fal.ai, tambahkan repository secret:
 
-## Narasi (TTS) & subtitle
-- Isi `narration` per adegan di `scenes.json`. Teks yang sama tampil sebagai subtitle.
-- Suara dibuat dengan edge-tts (CPU). Ganti suara lewat `tts.voice`,
-  mis. `id-ID-GadisNeural` (perempuan) atau `id-ID-ArdiNeural` (laki-laki).
-- Durasi adegan otomatis menyesuaikan panjang suara saat workflow berjalan.
-- Lokal: `pip install edge-tts && python3 scripts/generate_tts.py`
-- Kosongkan `narration` jika adegan tidak perlu suara.
+- `FAL_KEY`: API key fal.ai.
+
+Tanpa secret ini, workflow tetap bisa berjalan menggunakan gambar yang sudah tersedia di `public/images/`.
+
+## Mengubah konten
+
+Edit `scenes.json` untuk mengubah prompt gambar, caption, narasi, suara, durasi, dan musik.
+
+Voice TTS default: `id-ID-GadisNeural`. Pilihan lain misalnya `id-ID-ArdiNeural`.
+
+## Menjalankan secara lokal
+
+```bash
+npm install
+python -m pip install edge-tts
+python scripts/generate_tts.py
+npm run typecheck
+npx remotion browser ensure
+npm run render
+```
+
+Hasil video berada di `out/video.mp4`.
+
+## Catatan teknis
+
+- Output: 1080 × 1920, 30 FPS, MP4 H.264.
+- Workflow tunggal: `.github/workflows/render.yml`.
+- Generate gambar memakai API fal.ai hanya jika opsi diaktifkan.
+- TTS menggunakan Edge TTS.
+- Runner GitHub Actions menggunakan CPU; tidak memerlukan GPU.
+- Scene saat ini masih menggunakan gambar utuh dengan gerakan kamera. Rigging karakter dan animasi tiap potongan kertas merupakan tahap pengembangan terpisah.
